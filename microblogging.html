@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Twitter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f8fa;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #1DA1F2;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+    }
+    .container {
+      display: flex;
+      padding: 20px;
+    }
+    .sidebar {
+      width: 25%;
+      padding: 15px;
+      border-right: 1px solid #ccc;
+    }
+    .feed {
+      width: 75%;
+      padding: 15px;
+    }
+    .user {
+      margin: 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    button {
+      background: #1DA1F2;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0d8ddb;
+    }
+    textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      resize: none;
+    }
+    .post {
+      background: white;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+    }
+    .post strong {
+      color: #1DA1F2;
+    }
+  </style>
+</head>
+<body>
+  <header>Mini Twitter</header>
+  <div class="container">
+    <div class="sidebar">
+      <h3>Users</h3>
+      <div class="user">
+        <span>@Alice</span>
+        <button onclick="follow('Alice')">Follow</button>
+      </div>
+      <div class="user">
+        <span>@Bob</span>
+        <button onclick="follow('Bob')">Follow</button>
+      </div>
+      <div class="user">
+        <span>@Charlie</span>
+        <button onclick="follow('Charlie')">Follow</button>
+      </div>
+    </div>
+    
+    <div class="feed">
+      <h3>Write a Post</h3>
+      <textarea id="postContent" rows="3" placeholder="What's happening?"></textarea><br>
+      <button onclick="createPost()">Post</button>
+      
+      <h3>Timeline</h3>
+      <div id="timeline"></div>
+    </div>
+  </div>
+
+  <script>
+    const followedUsers = new Set();
+    const posts = [];
+
+    function follow(user) {
+      if (followedUsers.has(user)) {
+        followedUsers.delete(user);
+        alert(Unfollowed ${user});
+      } else {
+        followedUsers.add(user);
+        alert(Followed ${user});
+      }
+      renderTimeline();
+    }
+
+    function createPost() {
+      const content = document.getElementById("postContent").value.trim();
+      if (content === "") {
+        alert("Post cannot be empty!");
+        return;
+      }
+
+      // Random user creates post
+      const users = ["Alice", "Bob", "Charlie"];
+      const randomUser = users[Math.floor(Math.random() * users.length)];
+
+      posts.unshift({ user: randomUser, content: content });
+      document.getElementById("postContent").value = "";
+      renderTimeline();
+    }
+
+    function renderTimeline() {
+      const timeline = document.getElementById("timeline");
+      timeline.innerHTML = "";
+
+      posts.forEach(post => {
+        if (followedUsers.has(post.user)) {
+          const div = document.createElement("div");
+          div.className = "post";
+          div.innerHTML = <strong>@${post.user}</strong><p>${post.content}</p>;
+          timeline.appendChild(div);
+        }
+      });
+    }
+  </script>
+</body>
+</html>
